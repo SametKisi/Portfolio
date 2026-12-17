@@ -2,12 +2,28 @@ import { ArrowRightIcon, GithubLogoIcon, EnvelopeSimpleIcon, XIcon, EnvelopeIcon
 import { useState } from "react"
 import { Link } from "react-router-dom"
 
+const palettes = [
+    { nav: "#233D4D", main: "#0F3040" }, // mevcut (petrol mavisi)
+    { nav: "#3D2C4D", main: "#2A1B3D" }, // mor
+    { nav: "#2D4A3E", main: "#1B3328" }, // yeşil
+    { nav: "#4D2C2C", main: "#331B1B" }, // kırmızı
+    { nav: "#1F3A5F", main: "#12263F" }, // lacivert
+    { nav: "#4A3B1F", main: "#332612" }, // kahve / amber
+    { nav: "#1F4A4A", main: "#123333" }, // turkuaz
+    { nav: "#3A3F4D", main: "#252933" }, // gri-mavi
+    { nav: "#4D3A2C", main: "#33251B" }, // bakır
+    { nav: "#4D2C3A", main: "#331B26" }, // gül kurusu
+]
+const palette = palettes[Math.floor(Math.random() * palettes.length)]
+
 const Header = () => {
     const [isContactOpen, setIsContactOpen] = useState(false);
+
+
     return (
         <>
             {isContactOpen && <div className="fixed h-screen w-full  bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
-                <div className="w-80 h-fit flex flex-col bg-[#0F3040] rounded-lg p-6 text-white gap-5 shadow-2xl">
+                <div style={{backgroundColor: palette.main}} className="w-80 h-fit flex flex-col rounded-lg p-6 text-white gap-5 shadow-2xl">
                     <div className="flex">
                         <h3 className="text-center text-xl flex flex-1">
                             İletişim Bilgileri
@@ -40,7 +56,7 @@ const Header = () => {
                     </div>
                 </div>
             </div>}
-            <div className="flex w-full bg-[#233D4D] h-fit items-center px-10 p-5 whitespace-nowrap ">
+            <div style={{backgroundColor: palette.nav}} className="flex w-full h-fit items-center px-10 p-5 whitespace-nowrap ">
                 <div className="text-white mr-2">{'</> Samet.dev |'}</div>
                 <div className="flex flex-1 justify-center gap-3 text-white ">
                     <Link to={"/"} className="cursor-pointer ">Ana sayfa</Link>
@@ -53,7 +69,7 @@ const Header = () => {
                     <GithubLogoIcon className="size-6" />
                 </a>
             </div>
-            <div className="flex flex-col bg-[#0F3040] h-fit w-full text-white gap-4 p-10">
+            <div style={{backgroundColor: palette.main}} className="flex flex-col h-fit w-full text-white gap-4 p-10">
                 <div className="font-semibold text-[#AAB7C8]">
                     Merhaba. Ben Samet
                 </div>
